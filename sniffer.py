@@ -1,15 +1,6 @@
 
 from scapy.all import IP, TCP, UDP, ICMP, sniff
 
-# Verified home Wi-Fi interface
-wifi_interface = r"\Device\NPF_{29B9687C-B545-43AD-BAC1-617DEC9254A1}"
-
-# Your computer's home Wi-Fi IPv4 address
-my_ip = "192.168.1.11"
-
-print("\nSelected Wi-Fi interface:")
-print(wifi_interface)
-
 print("================================")
 print("      BASIC NETWORK SNIFFER")
 print("================================")
@@ -81,22 +72,22 @@ analyze_packet(icmp_packet)
 
 
 # Live packet capture function
-def start_live_capture():
+def start_live_capture(interface, own_ip):
 
     print("\nStarting live packet capture...")
     print("Maximum: 10 packets")
     print("Scope: Your computer's IP traffic only.")
 
     sniff(
-        iface=wifi_interface,
+        iface=interface,
         prn=analyze_packet,
         count=10,
         store=False,
-        filter=f"ip and host {my_ip}"
+        filter=f"ip and host {own_ip}"
     )
 
 
-# Start the capture
+# run offline tests
 if __name__ == "__main__":
     print("\nRunning offline packet tests...")
 
